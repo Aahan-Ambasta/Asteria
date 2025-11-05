@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>For Asteria — A Little Starlight</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="A gentle, starry journey made just for Asteria." />
+  <link rel="icon" href="assets/favicon.svg" />
+  <link rel="preload" href="assets/ambient.mp3" as="audio" />
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.152.2/examples/js/controls/OrbitControls.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+
+  <!-- Custom scripts -->
+  <script src="js/heart.js" defer></script>
+  <script src="js/textheart.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body class="page page-landing">
+  <a class="skip-link" href="#start">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container head-inner">
+      <div class="brand"><span class="brand-mark">✦</span><span class="brand-name">For Asteria</span></div>
+      <nav class="nav" aria-label="Primary">
+        <a class="nav-link" href="joys.html">Begin the journey</a>
+        <button class="audio-toggle" aria-label="Toggle ambient audio">🔊</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="start" class="hero">
+    <!-- Particle heart background -->
+    <div id="heart-stage" aria-hidden="true"></div>
+
+    <!-- Text heart (Mwahhh<3) -->
+    <div id="textHeart"></div>
+
+    <!-- Hero content -->
+    <div class="container hero-content">
+      <h1 class="typewriter">A little starlight, just for you</h1>
+      <p class="lead">Crystal blue evenings, soft music, quiet comforts — a gentle sky where you can breathe.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="joys.html">Begin the journey ✨</a>
+      </div>
+    </div>
+
+    <div class="bg-layer stars"></div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <small>© Aahan — with care, for Asteria</small>
+      <a class="btn btn-ghost" href="joys.html">Next → Little Joys</a>
+    </div>
+  </footer>
+</body>
+</html>

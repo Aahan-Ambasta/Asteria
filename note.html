@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>A Note for You — For Asteria</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="A gentle, heartwarming message for Asteria." />
+  <link rel="icon" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body class="page page-chapter">
+  <header class="site-header">
+    <div class="container head-inner">
+      <div class="brand"><span class="brand-mark">✦</span><span class="brand-name">For Asteria</span></div>
+      <nav class="nav" aria-label="Primary">
+        <a class="nav-link" href="skies.html">Back</a>
+        <a class="nav-link" href="closing.html">Next</a>
+        <button class="audio-toggle" aria-label="Toggle ambient audio">🔊</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="chapter">
+    <div class="container">
+      <h1 class="reveal">A Note for You</h1>
+      <div class="note-card reveal" id="noteCard" tabindex="0" aria-expanded="false" aria-label="Open message">
+        <div class="note-cover">Tap to open</div>
+        <div class="note-content">
+          <p>
+            Asteria, you’ve been through a lot — and still, you shine. You deserve soft evenings,
+            warm cups, and skies full of quiet stars. I hope this little journey made your day
+            feel a bit lighter. You are special, seen, and so very strong.
+          </p>
+        </div>
+      </div>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" href="closing.html">Next → Closing Heart</a>
+      </div>
+    </div>
+    <div class="bg-layer stars"></div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a class="btn btn-ghost" href="skies.html">← Back</a>
+
+    </div>
+  </footer>
+
+  <script>
+    // Open/close with animation
+    document.getElementById('noteCard').addEventListener('click', () => {
+      const card = document.getElementById('noteCard');
+      const opened = card.getAttribute('aria-expanded') === 'true';
+      card.setAttribute('aria-expanded', opened ? 'false' : 'true');
+      card.classList.toggle('open', !opened);
+    });
+    document.getElementById('noteCard').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        e.currentTarget.click();
+      }
+    });
+  </script>
+</body>
+</html>

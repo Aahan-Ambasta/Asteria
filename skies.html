@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Evening Skies — For Asteria</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="A gentle starfield with affirmations hidden among the lights." />
+  <link rel="icon" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="js/starfield.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body class="page page-skies">
+  <header class="site-header">
+    <div class="container head-inner">
+      <div class="brand"><span class="brand-mark">✦</span><span class="brand-name">For Asteria</span></div>
+      <nav class="nav" aria-label="Primary">
+        <a class="nav-link" href="creative.html">Back</a>
+        <a class="nav-link" href="note.html">Next</a>
+        <button class="audio-toggle" aria-label="Toggle ambient audio">🔊</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="sky">
+    <canvas id="skiesCanvas" aria-label="Interactive starfield"></canvas>
+    <div class="container sky-overlay">
+      <h1 class="reveal">Evening Skies</h1>
+      <p class="lead reveal">Click a star to reveal a gentle note.</p>
+      <ul class="legend reveal">
+        <li>Click stars: they glow and share a line.</li>
+        <li>Move slowly: the sky breathes with you.</li>
+      </ul>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="note.html">Next → A Note for You</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a class="btn btn-ghost" href="creative.html">← Back</a>
+    </div>
+  </footer>
+</body>
+</html>
+

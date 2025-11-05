@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Closing Heart — For Asteria</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="A shimmering heart and words for Asteria." />
+  <link rel="icon" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Three.js + GSAP for particle heart -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.136.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.136.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="js/heart-original.js" defer></script>
+  <style>
+    /* Center the whole main area */
+    main.closing {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: calc(100vh - 80px); /* full height minus header/footer */
+      overflow: hidden;
+    }
+    /* Heart canvas fills parent */
+    #heartCanvas {
+      position: absolute;
+      inset: 0;
+    }
+    #heartCanvas canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    /* Overlay text/button centered */
+    .closing-overlay {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      color: var(--text, #f0f6ff);
+    }
+    .closing-overlay h1 {
+      margin-bottom: 0.5em;
+    }
+    .closing-overlay p {
+      margin-bottom: 1.2em;
+    }
+  </style>
+</head>
+<body class="page page-closing">
+  <header class="site-header">
+    <div class="container head-inner">
+      <div class="brand"><span class="brand-mark">✦</span><span class="brand-name">For Asteria</span></div>
+      <nav class="nav" aria-label="Primary">
+        <a class="nav-link" href="note.html">Back</a>
+        <a class="nav-link" href="index.html">Home</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="closing">
+    <!-- Heart animation canvas -->
+    <div id="heartCanvas"></div>
+    <!-- Hidden SVG path for particle positions -->
+    <svg viewBox="0 0 600 552" style="display:none">
+      <path d="M300,107.77C284.68,55.67,239.76,0,162.31,0,64.83,0,0,82.08,0,171.71c0,.48,0,.95,0,1.43-.52,19.5,0,217.94,299.87,379.69v0l0,0,.05,0,0,0,0,0v0C600,391.08,600.48,192.64,600,173.14c0-.48,0-.95,0-1.43C600,82.08,535.17,0,437.69,0,360.24,0,315.32,55.67,300,107.77"/>
+    </svg>
+
+    <!-- Overlayed text and button -->
+    <div class="closing-overlay">
+      <h1 class="reveal">Closing Heart</h1>
+      <p class="lead reveal">Like the evening sky, you're calm, vast, and full of hidden stars.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="index.html">Restart the journey ✨</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a class="btn btn-ghost" href="note.html">← Back</a>
+      <a class="btn btn-ghost" href="index.html">Home</a>
+    </div>
+  </footer>
+</body>
+</html>

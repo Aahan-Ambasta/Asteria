@@ -1,0 +1,165 @@
+/* Reset & tokens */
+* { box-sizing: border-box }
+html { scroll-behavior: smooth }
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important }
+  html { scroll-behavior: auto }
+}
+:root {
+  --font: ui-rounded, "SF Pro Rounded", Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  --text: #f0f6ff;
+  --muted: #c9d7f2;
+  --bg-1: #05080f;
+  --bg-2: #0a1230;
+  --accent: #6fa3ff; /* crystal blue */
+  --accent-2: #b39ddb; /* soft lavender */
+  --radius: 14px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --shadow-1: 0 10px 30px rgba(0,0,0,0.25);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--text);
+  background:
+    radial-gradient(1000px 500px at 50% 0%, #0a163a 0%, var(--bg-1) 55%),
+    linear-gradient(180deg, var(--bg-2), var(--bg-1));
+  min-height: 100vh;
+}
+.container { width: min(1100px, 92vw); margin: 0 auto; padding: 20px 16px }
+.center { text-align: center }
+
+/* Accessibility */
+.skip-link { position: absolute; left: -999px; top: -999px; }
+.skip-link:focus { left: 12px; top: 12px; background: #111; color: #fff; padding: 8px 12px; border-radius: 10px }
+
+/* Header */
+.site-header { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(10px); background: rgba(10,14,28,0.35) }
+.head-inner { display: flex; justify-content: space-between; align-items: center }
+.brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; letter-spacing: 0.5px }
+.brand-mark { color: var(--accent) }
+.nav { display: inline-flex; align-items: center; gap: 12px }
+.nav-link { color: var(--muted); text-decoration: none; border-bottom: 1px dashed transparent }
+.nav-link:hover { color: var(--text); border-bottom-color: var(--accent) }
+
+/* Audio toggle */
+.audio-toggle {
+  border: none; border-radius: 12px; background: rgba(255,255,255,0.08); color: var(--text);
+  padding: 8px 10px; box-shadow: var(--shadow-1); cursor: pointer;
+}
+
+/* Hero */
+.hero { position: relative; min-height: 86vh; display: grid; align-items: center }
+.hero-content { position: relative; z-index: 2; padding: 40px 0 }
+.typewriter { overflow: hidden; white-space: nowrap; border-right: 2px solid currentColor; animation: type 2.6s steps(40,end), caret 1.2s step-end infinite }
+@keyframes type { from { width: 0 } to { width: 100% } }
+@keyframes caret { 50% { border-color: transparent } }
+.lead { color: var(--muted); max-width: 720px }
+.cta-row { display: flex; gap: 12px; align-items: center; justify-content: center; margin-top: 16px }
+
+/* Particle heart stage */
+#heart-stage { position: absolute; inset: 0; z-index: 1; }
+#heart-stage canvas { position: absolute; inset: 0; display: block }
+
+/* Parallax motifs */
+.bg-layer { position: absolute; inset: 0; pointer-events: none; opacity: 0.18 }
+.stars {
+  background:
+    radial-gradient(2px 2px at 10% 20%, var(--accent) 50%, transparent 51%),
+    radial-gradient(2px 2px at 30% 70%, var(--accent) 50%, transparent 51%),
+    radial-gradient(2px 2px at 80% 40%, var(--accent) 50%, transparent 51%);
+  animation: drift 28s linear infinite;
+}
+@keyframes drift { from { background-position: 0 0 } to { background-position: 160px 0 } }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 12px 18px; border-radius: 999px; border: 1px solid transparent; text-decoration: none; font-weight: 600; transition: transform .16s ease, box-shadow .16s ease }
+.btn:hover { transform: translateY(-2px) }
+.btn-primary { background: linear-gradient(135deg, var(--accent), #3b78f2); color: #fff; box-shadow: 0 10px 30px rgba(63,119,242,.35) }
+.btn-ghost { background: transparent; border-color: rgba(255,255,255,0.28); color: var(--muted) }
+.btn-ghost:hover { color: var(--text); border-color: var(--accent) }
+
+/* Footer */
+.footer { padding: 24px 0 40px; border-top: 1px solid rgba(255,255,255,0.12) }
+.footer-inner { display: flex; justify-content: space-between; align-items: center }
+
+/* Chapter layout */
+.page-chapter .chapter { padding: 30px 0 }
+.section-intro { color: var(--muted); max-width: 720px; margin-bottom: 16px }
+
+/* Cards & tokens */
+.card-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 20px; margin-top: 20px }
+.card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow-1); transform: translateY(10px); opacity: 0 }
+.glow-border-blue { box-shadow: 0 0 0 2px var(--accent) inset, var(--shadow-1) }
+.card:hover { transform: translateY(0) scale(1.01) }
+
+.token-row { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; margin-top: 16px }
+.token { display: flex; align-items: center; gap: 12px; padding: 16px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: var(--radius); box-shadow: var(--shadow-1); transform: translateY(10px); opacity: 0 }
+.token-icon { font-size: 28px }
+.token-text { color: var(--muted) }
+
+/* Skies */
+.page-skies .sky { position: relative; min-height: 86vh }
+#skiesCanvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; background: radial-gradient(1200px 600px at 50% 0%, #0f1d52 0%, #070b18 60%) }
+.sky-overlay { position: relative; z-index: 2 }
+
+/* Note card */
+.note-card { position: relative; border-radius: 18px; overflow: hidden; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); box-shadow: var(--shadow-1); max-width: 780px; margin: 20px auto; cursor: pointer; }
+.note-cover { padding: 24px; text-align: center; color: var(--muted); background: rgba(0,0,0,0.25) }
+.note-content { max-height: 0; overflow: hidden; padding: 0 24px; transition: max-height .4s var(--ease), padding .4s var(--ease) }
+.note-card.open .note-content { max-height: 400px; padding: 24px }
+
+/* Closing page text heart */
+#textHeart { position: relative; width: 420px; height: 380px; margin: 30px auto; }
+
+/* Reveal animation */
+.reveal { opacity: 0; transform: translateY(12px) }
+.reveal.revealed, .card.revealed, .token.revealed { opacity: 1; transform: translateY(0); transition: transform .6s var(--ease), opacity .6s var(--ease) }
+
+/* Responsive */
+@media (max-width: 880px) {
+  .typewriter { font-size: 1.35rem }
+  .lead { font-size: 0.98rem }
+  .card-grid { grid-template-columns: 1fr }
+  .token-row { grid-template-columns: 1fr }
+  #textHeart { width: 340px; height: 300px }
+}
+/* Text heart words */
+.love-word {
+  position: absolute;
+  color: var(--accent);
+  font-size: 1.05rem;
+  text-shadow: 0 0 8px #fff;
+  white-space: nowrap;
+  animation: float 6s infinite ease-in-out;
+}
+@keyframes float {
+  0% { transform: translateY(0) rotateZ(0deg); opacity: 0.85; }
+  50% { transform: translateY(-10px) rotateZ(8deg); opacity: 1; }
+  100% { transform: translateY(0) rotateZ(0deg); opacity: 0.85; }
+}
+
+/* Toast (used in starfield and nav hints) */
+.toast {
+  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+  background: rgba(255,255,255,0.1); color: #f0f6ff; padding: 10px 14px; border-radius: 10px;
+  box-shadow: var(--shadow-1); backdrop-filter: blur(6px);
+  animation: fadeIn .2s ease, fadeOut .3s ease 1.9s forwards;
+}
+@keyframes fadeIn { from { opacity: 0; transform: translateX(-50%) translateY(8px) } to { opacity: 1; transform: translateX(-50%) translateY(0) } }
+@keyframes fadeOut { to { opacity: 0 } }
+.page-heart body, .page-heart {
+  margin: 0;
+  overflow: hidden;
+  background: #000;
+}
+canvas { position: absolute; inset: 0; }
+#heartCanvas { position: relative; width: 100%; height: 500px; }
+#heartCanvas canvas { position: absolute; inset: 0; }
+
+.closing-text {
+  position: relative;
+  z-index: 2; /* ensures text sits above the canvas */
+  margin-top: 520px; /* pushes text below the heart */
+}
